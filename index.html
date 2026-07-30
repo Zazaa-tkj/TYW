@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Thank You For Everything 🤍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #faf6f0;
+            color: #3e2e2a;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0ebe4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c4b5a0;
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #4d3a31;
+            letter-spacing: 2px;
+        }
+
+        /* ===== SCENE 1 — OPENING ===== */
+        #opening {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(145deg, #fbf6ed 0%, #f3ece2 100%);
+            z-index: 9999;
+            transition: opacity 1s ease, transform 1s ease;
+            padding: 40px 20px;
+        }
+
+        #opening.hidden {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+
+        .opening-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .big-heart {
+            font-size: 4.2rem;
+            color: #d9b8a4;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: pulseGlow 2.6s ease-in-out infinite alternate, fadeUp 1.8s ease forwards;
+            animation-delay: 0.1s;
+        }
+
+        .opening-text {
+            font-weight: 300;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: #5f4b3f;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeUp 1.8s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .btn-open {
+            background: rgba(220, 201, 184, 0.7);
+            border: 1px solid rgba(255, 245, 235, 0.6);
+            padding: 16px 48px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3e2e2a;
+            letter-spacing: 2px;
+            box-shadow: 0 12px 30px rgba(180, 150, 130, 0.2);
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 10px;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            animation: fadeUp 1.8s ease forwards;
+            animation-delay: 0.9s;
+        }
+
+        .btn-open:hover {
+            background: #cbb8a5;
+            transform: scale(1.02);
+            box-shadow: 0 18px 40px rgba(160, 130, 110, 0.3);
+        }
+
+        .btn-open i {
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        .btn-open:hover i {
+            transform: translateX(6px);
+        }
+
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== SCENE 2 — SURAT UTAMA ===== */
+        #main-letter {
+            padding: 80px 0 60px;
+            background: #f8f1ea;
+        }
+
+        .letter-card {
+            background: #fffcf7;
+            padding: 50px 40px;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(140, 110, 90, 0.10), 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(235, 215, 200, 0.4);
+            backdrop-filter: blur(2px);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 1s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .letter-card h1 {
+            font-size: 2.6rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #4d3a31;
+            text-align: center;
+            margin-bottom: 28px;
+            border-bottom: 2px dashed #e5d4c6;
+            padding-bottom: 20px;
+        }
+
+        .letter-body p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #3f322b;
+            font-weight: 300;
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 14px;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .letter-body p.show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .letter-footer {
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+            color: #a28372;
+            font-weight: 400;
+            font-size: 1.1rem;
+        }
+
+        /* ===== SCENE 3 — CERITA TENTANG KAMU ===== */
+        #story {
+            padding: 70px 0 80px;
+            background: #fcf8f3;
+        }
+
+        .story-card {
+            background: #fffcf7;
+            padding: 50px 40px;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(140, 110, 90, 0.10), 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(235, 215, 200, 0.4);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 1s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .story-card .story-icon {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #d9b8a4;
+            animation: floatHeart 3s ease-in-out infinite;
+        }
+
+        .story-card h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            text-align: center;
+            color: #4d3a31;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+        }
+
+        .story-card .story-text {
+            font-size: 1.05rem;
+            line-height: 2.1;
+            color: #3f322b;
+            font-weight: 300;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .story-card .story-text p {
+            margin-bottom: 16px;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.7s ease;
+        }
+
+        .story-card .story-text p.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-card .story-text .highlight {
+            color: #c8a27a;
+            font-weight: 500;
+        }
+
+        .story-card .story-text .heart-glow {
+            display: inline-block;
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        /* ===== SCENE 4 — HADIAH PARFUM ===== */
+        #gift {
+            padding: 70px 0 80px;
+            background: #f8f1ea;
+        }
+
+        .gift-card {
+            background: #fffcf7;
+            padding: 50px 40px;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(140, 110, 90, 0.10), 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(235, 215, 200, 0.4);
+            text-align: center;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 1s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .gift-card .gift-icon {
+            font-size: 3.6rem;
+            margin-bottom: 16px;
+            color: #d9b8a4;
+            animation: floatHeart 3.5s ease-in-out infinite;
+        }
+
+        .gift-card h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #4d3a31;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .gift-card p {
+            font-size: 1.05rem;
+            line-height: 2.1;
+            color: #3f322b;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gift-card .highlight {
+            color: #c8a27a;
+            font-weight: 500;
+        }
+
+        /* ===== SCENE 5 — PUISI ===== */
+        #poetry {
+            padding: 70px 0 80px;
+            background: #fcf8f3;
+        }
+
+        .poetry-card {
+            background: #fffcf7;
+            padding: 50px 40px;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(140, 110, 90, 0.10), 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(235, 215, 200, 0.4);
+            text-align: center;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 1s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .poetry-card .poem-line {
+            font-size: 1.15rem;
+            line-height: 2.2;
+            color: #3f322b;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 6px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s ease;
+        }
+
+        .poetry-card .poem-line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .poetry-card .poem-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #4d3a31;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .poetry-card .poem-divider {
+            width: 60px;
+            height: 2px;
+            background: #e5d4c6;
+            margin: 20px auto;
+        }
+
+        /* ===== SCENE 6 — FINAL MESSAGE ===== */
+        #last-message {
+            padding: 90px 20px 100px;
+            background: #1b1a1e;
+            background-image: radial-gradient(circle at 30% 40%, #2d282b 0%, #131114 90%);
+            position: relative;
+            text-align: center;
+            color: #f2ebe4;
+            overflow: hidden;
+        }
+
+        .night-sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .last-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .moon {
+            font-size: 4.4rem;
+            color: #f7e9d7;
+            text-shadow: 0 0 40px rgba(245, 215, 180, 0.3);
+            margin-bottom: 20px;
+            animation: floatHeart 4s ease-in-out infinite;
+        }
+
+        .last-content h2 {
+            font-weight: 300;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+            color: #f5ede6;
+        }
+
+        .final-message {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 500px;
+            margin: 0 auto 24px;
+            line-height: 2;
+            color: #d6cbc2;
+        }
+
+        .blessing {
+            font-size: 1.1rem;
+            font-weight: 300;
+            font-style: italic;
+            color: #c8b8ab;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .from {
+            font-size: 1.6rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #e6d4c4;
+        }
+
+        .from i {
+            color: #d9b8a4;
+            margin-left: 6px;
+        }
+
+        /* ===== ANIMASI BINTANG & HATI ===== */
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fcf3e6;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #f7e0cc;
+            animation: fallStar linear infinite;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #d9b8a4;
+            animation: floatHeart 8s ease-in-out infinite;
+            opacity: 0.2;
+        }
+
+        /* ===== KEYFRAMES ===== */
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                text-shadow: 0 0 8px rgba(220, 190, 170, 0.1);
+                transform: scale(1);
+            }
+            100% {
+                text-shadow: 0 0 30px rgba(220, 190, 170, 0.3);
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes fallStar {
+            0% {
+                transform: translateY(-40px) translateX(0px) scale(0.6);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) translateX(40px) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-12px) rotate(5deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .opening-text {
+                font-size: 1.2rem;
+            }
+
+            .btn-open {
+                padding: 14px 32px;
+                font-size: 1rem;
+            }
+
+            .letter-card,
+            .story-card,
+            .gift-card,
+            .poetry-card {
+                padding: 32px 18px;
+            }
+
+            .letter-card h1 {
+                font-size: 2rem;
+            }
+
+            .letter-body p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .story-card h2 {
+                font-size: 1.3rem;
+            }
+
+            .story-card .story-text {
+                font-size: 0.95rem;
+            }
+
+            .gift-card h2 {
+                font-size: 1.4rem;
+            }
+
+            .gift-card p {
+                font-size: 0.95rem;
+            }
+
+            .poetry-card .poem-line {
+                font-size: 1rem;
+            }
+
+            .last-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .final-message {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+
+            .from {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .big-heart {
+                font-size: 3.2rem;
+            }
+
+            .opening-text {
+                font-size: 1rem;
+            }
+
+            .btn-open {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            .letter-card h1 {
+                font-size: 1.6rem;
+            }
+
+            .letter-body p {
+                font-size: 0.95rem;
+            }
+
+            .story-card .story-text {
+                font-size: 0.9rem;
+            }
+
+            .gift-card h2 {
+                font-size: 1.2rem;
+            }
+
+            .gift-card p {
+                font-size: 0.9rem;
+            }
+
+            .poetry-card .poem-line {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SCENE 1 — OPENING ===== -->
+    <section id="opening">
+        <canvas id="particles-canvas"></canvas>
+        <div class="opening-content">
+            <div class="big-heart">🤍</div>
+            <p class="opening-text">"Ada satu hal kecil yang ingin aku sampaikan..."</p>
+            <button class="btn-open" id="openLetterBtn">
+                Open My Letter <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== KONTEN UTAMA ===== -->
+    <div id="main-content">
+
+        <!-- ===== SCENE 2 — SURAT UTAMA ===== -->
+        <section id="main-letter">
+            <div class="container">
+                <div class="letter-card">
+                    <h1>Thank You For Everything</h1>
+                    <div class="letter-body" id="typewriter">
+                        <p>Terima kasih sudah hadir dalam hidupku.</p>
+                        <p>Terima kasih untuk setiap waktu yang pernah kamu luangkan, setiap cerita yang pernah kita bagi, dan setiap tawa yang pernah kita ciptakan bersama.</p>
+                        <p>Terima kasih sudah menjadi pendengar yang baik saat aku bercerita, bahkan saat ceritaku itu panjang dan membosankan sekalipun. Kamu tetap dengar sampai akhir.</p>
+                        <p>Terima kasih untuk setiap pertanyaan yang kamu ajukan, karena itu menunjukkan bahwa kamu benar-benar peduli dan ingin mengenalku lebih dalam.</p>
+                        <p>Terima kasih untuk hal-hal kecil yang mungkin kamu anggap biasa, tapi bagiku itu adalah momen yang berharga. Seperti pesan pagi hari, atau sekadar menanyakan kabarku.</p>
+                        <p>Aku mungkin tidak selalu bisa menunjukkan rasa terima kasihku secara langsung. Tapi percayalah, setiap kebaikan yang kamu berikan selalu aku simpan di dalam hati.</p>
+                        <p>Jadi, sekali lagi dari lubuk hatiku yang paling dalam: <strong>Terima kasih untuk semuanya.</strong> 🤍</p>
+                    </div>
+                    <div class="letter-footer">— dengan hati, Zaza</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 3 — CERITA TENTANG KAMU ===== -->
+        <section id="story">
+            <div class="container">
+                <h2 class="section-title">Tentang Kamu</h2>
+                <div class="story-card">
+                    <div class="story-icon">🌸</div>
+                    <h2>Cerita tentang seseorang yang sangat berarti</h2>
+                    <div class="story-text" id="storyText">
+                        <p data-delay="0.1">Kita dipertemukan oleh takdir ini, disaat aku tidak memiliki ketertarikan pada apapun dengan yang namanya <span class="highlight">"cinta"</span>. Namun kamu membuat aku penasaran akan hal itu. Kamu lah seseorang yang membuat aku tahu bagaimana rasanya menyukai seseorang.</p>
+                        <p data-delay="0.3">Kamu tau? Aku pada awalnya tidak memikirkan bahwa kita akan bersama seperti ini. Sangat tidak terduga bagiku bahwa aku mendapatkan peran yang cukup penting dalam hidup kamu.</p>
+                        <p data-delay="0.5">Rasanya begitu luar biasa, aku merasa bahwa bertemu denganmu adalah sebuah takdir yang tidak bisa aku pahami. Dipertemukan oleh seseorang yang sebaik dan seperhatian kamu, <span class="highlight">sayang</span>.</p>
+                        <p data-delay="0.7">Rasanya tidak terduga aku bisa mendapatkan kamu untuk menjadi pacarku. Setiap hari bersamamu terasa seperti mimpi yang indah, dan aku bersyukur setiap detiknya.</p>
+                        <p data-delay="0.9">Kamu adalah orang yang aku sayangi serta aku cintai sepenuh hati. <span class="highlight">Satu-satunya perempuan</span> yang membuat aku sangat tertarik untuk mendapatkan cintanya.</p>
+                        <p data-delay="1.1">Kamu begitu manis saat tersenyum, sampai membuat aku luluh sepenuhnya. Senyummu itu bisa menerangi hari-hariku yang gelap sekalipun, dan membuat segala masalah terasa lebih ringan.</p>
+                        <p data-delay="1.3">Kamu sangat baik kepada siapapun, kamu begitu pengertian. Melihat caramu memperlakukan orang lain dengan penuh kasih sayang, membuat aku semakin jatuh cinta setiap harinya.</p>
+                        <p data-delay="1.5">Aku suka bagaimana kamu selalu berusaha untuk memahami, bagaimana kamu tidak pernah menyerah untuk membuat orang disekitarmu merasa nyaman dan bahagia. Itu adalah hal yang sangat langka dan berharga.</p>
+                        <p data-delay="1.7">Setiap hari bersamamu, aku belajar banyak hal. Tentang ketulusan, tentang kesabaran, dan tentang arti sebenarnya dari <span class="highlight">"rumah"</span> — bukan tempat, tapi seseorang yang membuatmu merasa aman dan dicintai.</p>
+                        <p data-delay="1.9"><span class="heart-glow">🤍</span><br /><span class="highlight">"Terima kasih sudah menjadi bagian terindah dalam hidupku. Aku mencintaimu dengan sepenuh hati."</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 4 — HADIAH PARFUM ===== -->
+        <section id="gift">
+            <div class="container">
+                <h2 class="section-title">Terima Kasih untuk Hadiahnya</h2>
+                <div class="gift-card">
+                    <div class="gift-icon">🧴</div>
+                    <h2>Untuk parfum yang kamu berikan</h2>
+                    <p>
+                        Terima kasih banyak ya untuk <span class="highlight">parfum</span> yang kamu kasih.
+                        <br /><br />
+                        Aku baru dapet hari ini, dan aku langsung coba. Dan jujur, <span class="highlight">baunya enak banget</span>! Aku suka banget sama aromanya.
+                        <br /><br />
+                        Aku belum sempat pakai sih, tapi udah aku coba dan rasanya pengen langsung pakai terus. Tapi aku mau simpan dulu buat momen-momen spesial, biar lebih berkesan.
+                        <br /><br />
+                        Yang bikin aku seneng bukan cuma parfumnya, tapi karena kamu <span class="highlight">ingat</span> dan milihin ini buat aku. Kamu pasti mikirin aku pas pilih-pilih, dan itu bikin aku merasa <span class="highlight">diperhatiin banget</span>.
+                        <br /><br />
+                        Jadi, makasih ya udah kasih hadiah yang bikin aku bahagia. <span class="highlight">Aku sayang banget sama kamu.</span> 🤍
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 5 — PUISI ===== -->
+        <section id="poetry">
+            <div class="container">
+                <h2 class="section-title">Untukmu, yang selalu di hati</h2>
+                <div class="poetry-card">
+                    <div class="poem-title">✦ Tentang Kamu ✦</div>
+                    <div class="poem-divider"></div>
+                    <div class="poem-line" data-delay="0.1">Bintang-bintang enggan bersinar terlalu terang</div>
+                    <div class="poem-line" data-delay="0.2">Karena mereka tahu, kau lebih terang dari cahaya mereka</div>
+                    <div class="poem-line" data-delay="0.3">Angin berbisik pelan di sela-sela rindu</div>
+                    <div class="poem-line" data-delay="0.4">Membawa namamu dalam setiap hembusannya</div>
+                    <div class="poem-divider"></div>
+                    <div class="poem-line" data-delay="0.5">Aku belajar tentang keindahan</div>
+                    <div class="poem-line" data-delay="0.6">Bukan dari bunga atau lukisan</div>
+                    <div class="poem-line" data-delay="0.7">Tapi dari cara kau tersenyum</div>
+                    <div class="poem-line" data-delay="0.8">Saat kau pikir tak ada yang melihat</div>
+                    <div class="poem-divider"></div>
+                    <div class="poem-line" data-delay="0.9">Mungkin aku tak pandai merangkai kata</div>
+                    <div class="poem-line" data-delay="1.0">Tapi hatiku selalu tahu</div>
+                    <div class="poem-line" data-delay="1.1">Bahwa kau adalah puisi terindah</div>
+                    <div class="poem-line" data-delay="1.2">Yang pernah aku baca dalam hidup</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 6 — FINAL MESSAGE ===== -->
+        <section id="last-message">
+            <div class="night-sky" id="nightSky"></div>
+            <div class="last-content">
+                <div class="moon">🌙</div>
+                <h2>Sekali lagi, terima kasih.</h2>
+                <p class="final-message">
+                    Terima kasih sudah menjadi bagian dari cerita hidupku.<br />
+                    Aku akan selalu menghargai semua waktu, kebaikan, dan kenangan yang pernah diberikan.
+                </p>
+                <p class="blessing">"Semoga kamu selalu bahagia dan selalu menemukan alasan untuk tersenyum."</p>
+                <div class="from">From Zaza 🤍</div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // =============================================
+            // 1. OPENING
+            // =============================================
+            const opening = document.getElementById('opening');
+            const openBtn = document.getElementById('openLetterBtn');
+
+            openBtn.addEventListener('click', function() {
+                opening.classList.add('hidden');
+                setTimeout(() => {
+                    opening.style.display = 'none';
+                    document.getElementById('main-letter').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 1000);
+            });
+
+            // =============================================
+            // 2. PARTICLES
+            // =============================================
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h;
+
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                w = rect.width;
+                h = rect.height;
+                canvas.width = w;
+                canvas.height = h;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const particles = [];
+            const PARTICLE_COUNT = 42;
+
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2.4 + 1.0,
+                    dx: (Math.random() - 0.5) * 0.4,
+                    dy: (Math.random() - 0.5) * 0.4 - 0.12,
+                    alpha: Math.random() * 0.4 + 0.25,
+                });
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, w, h);
+                for (let p of particles) {
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    if (p.x < 0 || p.x > w) p.dx *= -1;
+                    if (p.y < 0 || p.y > h) {
+                        p.y = h;
+                        p.dy = -Math.abs(p.dy) * 0.3;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(235, 215, 195, ${p.alpha})`;
+                    ctx.shadowColor = 'rgba(210, 180, 160, 0.2)';
+                    ctx.shadowBlur = 12;
+                    ctx.fill();
+                }
+                requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
+
+            // =============================================
+            // 3. TYPEWRITER EFFECT
+            // =============================================
+            const letterBody = document.getElementById('typewriter');
+            const paragraphs = letterBody.querySelectorAll('p');
+
+            function typewriterEffect() {
+                let delay = 0;
+                paragraphs.forEach((p, index) => {
+                    const text = p.textContent;
+                    p.textContent = '';
+                    p.style.opacity = '1';
+
+                    const chars = text.split('');
+                    let charIndex = 0;
+
+                    setTimeout(() => {
+                        const interval = setInterval(() => {
+                            if (charIndex < chars.length) {
+                                p.textContent += chars[charIndex];
+                                charIndex++;
+                            } else {
+                                clearInterval(interval);
+                                p.classList.add('show');
+                            }
+                        }, 16);
+                    }, delay);
+
+                    delay += chars.length * 16 + 300;
+                });
+            }
+
+            const letterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        typewriterEffect();
+                        letterObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const letterCard = document.querySelector('.letter-card');
+            if (letterCard) {
+                letterObserver.observe(letterCard);
+            }
+
+            // =============================================
+            // 4. STORY TEXT ANIMATION
+            // =============================================
+            const storyParagraphs = document.querySelectorAll('#storyText p');
+
+            const storyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const delay = parseFloat(el.getAttribute('data-delay')) || 0;
+                        setTimeout(() => {
+                            el.classList.add('show');
+                        }, delay * 1000);
+                        storyObserver.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.2, rootMargin: '0px 0px -20px 0px' });
+
+            storyParagraphs.forEach(el => storyObserver.observe(el));
+
+            // =============================================
+            // 5. SCROLL ANIMATION (Poetry)
+            // =============================================
+            const animElements = document.querySelectorAll('.poem-line');
+
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const delay = parseFloat(el.getAttribute('data-delay')) || 0;
+                        setTimeout(() => {
+                            el.classList.add('show');
+                        }, delay * 500);
+                        scrollObserver.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
+
+            animElements.forEach(el => scrollObserver.observe(el));
+
+            // =============================================
+            // 6. BINTANG & HATI
+            // =============================================
+            const nightSky = document.getElementById('nightSky');
+
+            function createStars(count = 28) {
+                for (let i = 0; i < count; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    const size = Math.random() * 3 + 2;
+                    star.style.width = size + 'px';
+                    star.style.height = size + 'px';
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                    star.style.animationDelay = (Math.random() * 12) + 's';
+                    star.style.opacity = Math.random() * 0.5 + 0.2;
+                    nightSky.appendChild(star);
+                }
+            }
+
+            function createHearts(count = 16) {
+                const heartSymbols = ['🤍', '♥', '♡'];
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-float';
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 1.6 + 0.8) + 'rem';
+                    heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                    heart.style.animationDelay = (Math.random() * 14) + 's';
+                    heart.style.opacity = Math.random() * 0.25 + 0.06;
+                    nightSky.appendChild(heart);
+                }
+            }
+
+            createStars(30);
+            createHearts(18);
+
+            console.log('✨ Thank You For Everything 🤍 — Digital Letter');
+
+        })();
+    </script>
+
+</body>
+</html>
